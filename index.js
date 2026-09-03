@@ -1,59 +1,53 @@
-// // importing the express
-// const express = require('express');
-
-// // called the function by factory method
-
-// const app = express();
-
-// // importing the packages from the tour.js file
-// const packages = require('./data.tour');
-
-// // using home route to get the welcome message
-// app.get('/',(req,res)=>{
-//     res.send("Hi there !!! Welcome 🙏")
-// });
-
-// // getting the particular destination according to the route
-// app.get("/packages",(req,res)=>{
-//     if(!des){
-//         res.json(packages);
-//     }
-//     const result = packages.filter(
-//         item => item.destination.toLocaleLowerCase() == des.toLocaleLowerCase()
-//     );
-//     res.json(result);
-// })
-
-// // getting the result according to the route
-// // i.e. id ke according uske corresponding output milegi
-// app.get("/packages/:id",(req,res)=>{
-//     const id = Number(req.params.id);
-//     const onePack = packages.find(
-//         item=>item.id==id
-//     );
-//     res.json(onePack);
-// })
-
-// // this will run the server in the PORT - 5000
-// app.listen(5000,()=>{
-//     console.log("Server is running on port 5000")
-// })
-
 const express = require("express");
 
 const app = express();
 
-const tourRoute = require("./routes/tourRoute");
+// const tourRoutes = require('./routes/tourRoutes');
+// const userRoutes = require('./routes/userRoutes');
 
-app.use(express.json());
+// app.use(express.json());
 
-// Tour routes
-app.use("/api", tourRoute);
+// client -> Request -> Middleware1 -> Middleware2 -> Response
+
+// const middleware1 = (req, res, next) => {
+//     console.log('Middleware 1 executed');
+//     next();
+// }
+
+// const middleware2 = (req, res, next) => {
+//     console.log('Middleware 2 executed');
+//     next();
+// }
+
+// const logger = (req, res, next) => {
+//   console.log(`${req.method} ${req.url}`);
+// //   next();
+// };
+
+// app.use(logger);
+
+const checkAge = (req, res, next) => {
+  const age = 6;
+  if (age < 18) {
+    return res
+      .status(403)
+      .json({ message: "You are not allowed to access this route" });
+  }
+  next();
+};
+
+app.use(checkAge);
 
 app.get("/", (req, res) => {
-  res.send("Server is running");
+  res.send("Hello World!");
 });
 
-app.listen(7000, () => {
-  console.log("Server is running on port 7000");
+// // Tour APIs
+// app.use('/api', tourRoutes);
+
+// // User Persona APIs
+// app.use('/api', userRoutes);
+
+app.listen(3000, () => {
+  console.log("Server is running on port 3000");
 });
